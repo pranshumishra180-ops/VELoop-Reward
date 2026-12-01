@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({ 
-  baseURL: " https://veloop-rewards-backend-86hi.onrender.com",
+  baseURL: "https://veloop-rewards-backend1.onrender.com",
   headers: {
     "Content-Type": "application/json",
   },

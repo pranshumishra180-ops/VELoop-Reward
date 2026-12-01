@@ -1,0 +1,222 @@
+
+/* ================================
+   VELOOP REWARDS - ACTIVITY PAGE
+================================ */
+
+.activity-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 35px;
+  color: #ffffff;
+  min-height: 80vh;
+}
+
+/* Header */
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.activity-eyebrow {
+  color: #bd91ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.activity-header h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.activity-header p {
+  color: #aaa1bd;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Total Activities Card */
+
+.activity-count-card {
+  padding: 20px 28px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(39, 25, 65, 0.75);
+  border: 1px solid rgba(181, 129, 255, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+}
+
+.activity-count-card span {
+  color: #b7a9ca;
+  font-size: 13px;
+}
+
+.activity-count-card strong {
+  color: #d6b5ff;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* Activity List */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  background: rgba(39, 25, 65, 0.75);
+  border: 1px solid rgba(181, 129, 255, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  transition: all 0.3s ease;
+}
+
+.activity-item:hover {
+  transform: translateY(-3px);
+  border-color: #a66bff;
+  box-shadow: 0 10px 30px rgba(143, 73, 255, 0.15);
+}
+
+/* Activity Icon */
+
+.activity-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(157, 91, 255, 0.16);
+  color: #d0a4ff;
+  font-size: 22px;
+}
+
+/* Activity Content */
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-content h3 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.activity-content p {
+  color: #b6abc8;
+  font-size: 14px;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.activity-content span {
+  color: #8e83a3;
+  font-size: 12px;
+}
+
+/* Status */
+
+.activity-status {
+  color: #a9e6c0;
+  background: rgba(65, 190, 115, 0.12);
+  border: 1px solid rgba(65, 190, 115, 0.2);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Empty State */
+
+.activity-empty {
+  padding: 65px 20px;
+  text-align: center;
+  background: rgba(39, 25, 65, 0.75);
+  border: 1px solid rgba(181, 129, 255, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+}
+
+.activity-empty-icon {
+  font-size: 42px;
+  color: #c69aff;
+}
+
+.activity-empty h2 {
+  margin: 15px 0 8px;
+  font-size: 23px;
+  color: #ffffff;
+}
+
+.activity-empty p {
+  color: #aaa1bd;
+}
+
+/* Error Message */
+
+.activity-error {
+  background: rgba(255, 70, 90, 0.1);
+  border: 1px solid rgba(255, 70, 90, 0.3);
+  color: #ff9ca8;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 650px) {
+  .activity-page {
+    padding: 20px 14px;
+  }
+
+  .activity-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-header h1 {
+    font-size: 27px;
+  }
+
+  .activity-count-card {
+    width: 100%;
+  }
+
+  .activity-item {
+    align-items: flex-start;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .activity-status {
+    display: none;
+  }
+
+  .activity-content h3 {
+    font-size: 14px;
+  }
+
+  .activity-content p {
+    font-size: 13px;
+  }
+}

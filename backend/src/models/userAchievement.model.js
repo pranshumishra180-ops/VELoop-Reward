@@ -36,9 +36,8 @@ userAchievementSchema.index(
   { unique: true }
 );
 
-const UserAchievement = mongoose.model(
-  "UserAchievement",
-  userAchievementSchema
-);
+const UserAchievement =
+  mongoose.models.UserAchievement ||
+  mongoose.model("UserAchievement", userAchievementSchema);
 
 export default UserAchievement;

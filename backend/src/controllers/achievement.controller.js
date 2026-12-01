@@ -102,10 +102,37 @@ export const createAchievement = async (req, res) => {
       rewardXP,
     } = req.body;
 
-    if (!title || !description) {
+    // Validate title and description
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof description !== "string" ||
+      !description.trim()
+    ) {
       return res.status(400).json({
         success: false,
-        message: "Title and description are required",
+        message: "Valid title and description are required",
+      });
+    }
+
+    // Validate optional string fields
+    if (
+      icon !== undefined &&
+      typeof icon !== "string"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Icon must be a string",
+      });
+    }
+
+    if (
+      category !== undefined &&
+      typeof category !== "string"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Category must be a string",
       });
     }
 
@@ -124,8 +151,8 @@ export const createAchievement = async (req, res) => {
     const achievement = await Achievement.create({
       title: title.trim(),
       description: description.trim(),
-      icon: icon || "",
-      category: category || "general",
+      icon: icon?.trim() || "",
+      category: category?.trim() || "general",
       rewardXP: parsedRewardXP,
     });
 
@@ -152,7 +179,7 @@ export const updateAchievement = async (req, res) => {
   try {
     const { achievementId } = req.params;
 
-    if (!achievementId.match(/^[0-9a-fA-F]{24}$/)) {
+    if (!mongoose.isValidObjectId(achievementId)) {
       return res.status(400).json({
         success: false,
         message: "Invalid achievement ID",
@@ -170,12 +197,16 @@ export const updateAchievement = async (req, res) => {
     const updateData = {};
 
     if (title !== undefined) {
-      if (typeof title !== "string" || !title.trim()) {
+      if (
+        typeof title !== "string" ||
+        !title.trim()
+      ) {
         return res.status(400).json({
           success: false,
           message: "Title cannot be empty",
         });
       }
+
       updateData.title = title.trim();
     }
 
@@ -189,11 +220,31 @@ export const updateAchievement = async (req, res) => {
           message: "Description cannot be empty",
         });
       }
+
       updateData.description = description.trim();
     }
 
-    if (icon !== undefined) updateData.icon = icon;
-    if (category !== undefined) updateData.category = category;
+    if (icon !== undefined) {
+      if (typeof icon !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Icon must be a string",
+        });
+      }
+
+      updateData.icon = icon.trim();
+    }
+
+    if (category !== undefined) {
+      if (typeof category !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Category must be a string",
+        });
+      }
+
+      updateData.category = category.trim();
+    }
 
     if (rewardXP !== undefined) {
       const parsedRewardXP = Number(rewardXP);
@@ -258,7 +309,7 @@ export const updateAchievementStatus = async (req, res) => {
     const { achievementId } = req.params;
     const { isActive } = req.body;
 
-    if (!achievementId.match(/^[0-9a-fA-F]{24}$/)) {
+    if (!mongoose.isValidObjectId(achievementId)) {
       return res.status(400).json({
         success: false,
         message: "Invalid achievement ID",
@@ -305,15 +356,12 @@ export const updateAchievementStatus = async (req, res) => {
   }
 };
 
-
-
-
 // ==========================================
 // 7. AWARD ACHIEVEMENT TO USER (ADMIN)
 // ==========================================
 
 export const awardAchievementToUser = async (req, res) => {
-  const session = await mongoose.startSession();
+  let session;
 
   try {
     const { userId, achievementId } = req.body;
@@ -337,9 +385,12 @@ export const awardAchievementToUser = async (req, res) => {
       });
     }
 
-    // Start MongoDB transaction
+    // Start session safely inside try
+    session = await mongoose.startSession();
+
     let responseData;
 
+    // Start MongoDB transaction
     await session.withTransaction(async () => {
       // Check target user
       const targetUser = await User.findById(userId).session(session);
@@ -400,11 +451,12 @@ export const awardAchievementToUser = async (req, res) => {
         { session }
       );
 
-      const rewardXP = achievement.rewardXP;
+      const rewardXP = achievement.rewardXP || 0;
 
       // Credit XP only if reward is greater than zero
       if (rewardXP > 0) {
-        wallet.XP += rewardXP;
+        wallet.XP = (wallet.XP || 0) + rewardXP;
+
         await wallet.save({ session });
 
         // Create wallet transaction
@@ -449,7 +501,7 @@ export const awardAchievementToUser = async (req, res) => {
       };
     });
 
-    // Record user activity after transaction commits
+    // Record activity after transaction commits
     try {
       await createActivityLog(
         userId,
@@ -477,6 +529,8 @@ export const awardAchievementToUser = async (req, res) => {
       message: error.message || "Internal server error",
     });
   } finally {
-    await session.endSession();
+    if (session) {
+      await session.endSession();
+    }
   }
 };

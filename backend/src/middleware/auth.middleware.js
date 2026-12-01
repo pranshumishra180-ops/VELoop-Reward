@@ -1,9 +1,9 @@
+
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
 
 export const protect = async (req, res, next) => {
   try {
-    // Get token from Authorization header
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -15,10 +15,15 @@ export const protect = async (req, res, next) => {
 
     const token = authHeader.split(" ")[1];
 
-    // Verify JWT token
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({
+        success: false,
+        message: "JWT configuration error",
+      });
+    }
+
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Find user in database
     const user = await User.findById(decoded.userId).select("-password");
 
     if (!user || !user.isActive) {
@@ -28,9 +33,21 @@ export const protect = async (req, res, next) => {
       });
     }
 
-    // Attach user to request
-    req.user = user;
+    // Reject tokens issued before the password was changed
+    if (user.passwordChangedAt && decoded.iat) {
+      const changedAt = Math.floor(
+        user.passwordChangedAt.getTime() / 1000
+      );
 
+      if (decoded.iat < changedAt) {
+        return res.status(401).json({
+          success: false,
+          message: "Password changed. Please log in again.",
+        });
+      }
+    }
+
+    req.user = user;
     next();
   } catch (error) {
     return res.status(401).json({
@@ -40,14 +57,11 @@ export const protect = async (req, res, next) => {
   }
 };
 
-// Admin-only authorization middleware
 export const adminOnly = (req, res, next) => {
-  // Check whether logged-in user is an admin
   if (req.user && req.user.role === "admin") {
     return next();
   }
 
-  // Reject access for normal users
   return res.status(403).json({
     success: false,
     message: "Access denied. Admin only.",

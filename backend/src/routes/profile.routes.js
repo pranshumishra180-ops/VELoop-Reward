@@ -15,14 +15,15 @@ import {
 } from "../controllers/achievement.controller.js";
 
 import {
-  getMyWithdrawals,
-  getMyWithdrawalSummary,
-} from "../controllers/withdrawal.controller.js";
-
-import {
   getMyReferrals,
   getMyReferralSummary,
 } from "../controllers/referral.controller.js";
+
+import {
+  createWithdrawal,
+  getMyWithdrawals,
+  getMyWithdrawalSummary,
+} from "../controllers/withdrawal.controller.js";
 
 import { getUserActivityLogs } from "../controllers/activityLog.controller.js";
 
@@ -51,6 +52,7 @@ router.get("/available-achievements", protect, getAllAchievements);
 router.get("/achievements", protect, getMyAchievements);
 
 // Withdrawal APIs
+router.post("/withdrawals", protect, createWithdrawal);
 router.get("/withdrawals", protect, getMyWithdrawals);
 router.get("/withdrawal-summary", protect, getMyWithdrawalSummary);
 

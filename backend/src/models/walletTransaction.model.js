@@ -7,6 +7,7 @@ const walletTransactionSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
     walletId: {
@@ -46,8 +47,8 @@ const walletTransactionSchema = new mongoose.Schema(
     },
 
     referenceId: {
-      type: String,
-      default: "",
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
     },
   },
   {
@@ -55,9 +56,10 @@ const walletTransactionSchema = new mongoose.Schema(
   }
 );
 
-const WalletTransaction = mongoose.model(
-  "WalletTransaction",
-  walletTransactionSchema
-);
+walletTransactionSchema.index({ userId: 1, createdAt: -1 });
+
+const WalletTransaction =
+  mongoose.models.WalletTransaction ||
+  mongoose.model("WalletTransaction", walletTransactionSchema);
 
 export default WalletTransaction;

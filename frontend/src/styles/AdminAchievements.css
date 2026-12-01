@@ -1,0 +1,214 @@
+
+.admin-achievements-page {
+  min-height: 100vh;
+  padding: 35px;
+  color: #fff;
+  background: linear-gradient(135deg, #100b20, #1b1035, #100b20);
+}
+
+.admin-achievements-header {
+  margin-bottom: 30px;
+}
+
+.admin-achievements-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.admin-achievements-header p {
+  color: #aaa2bd;
+}
+
+.admin-achievements-form-card,
+.admin-achievements-list-card {
+  padding: 28px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(176, 126, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.admin-achievements-form-card h2,
+.admin-achievements-list-card h2 {
+  font-size: 22px;
+  margin-bottom: 22px;
+}
+
+.admin-achievements-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.admin-achievements-field label {
+  color: #e2d5f5;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-achievements-field input,
+.admin-achievements-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(176, 126, 255, 0.25);
+  border-radius: 10px;
+  outline: none;
+  color: #fff;
+  background: #211637;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.admin-achievements-field input:focus,
+.admin-achievements-field textarea:focus {
+  border-color: #a56bff;
+  box-shadow: 0 0 0 3px rgba(165, 107, 255, 0.12);
+}
+
+.admin-achievements-field textarea {
+  resize: vertical;
+}
+
+.admin-achievements-row {
+  display: flex;
+  gap: 20px;
+}
+
+.admin-achievements-form-card form > button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(90deg, #783ce5, #a45cff);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-achievements-form-card form > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(140, 75, 255, 0.3);
+}
+
+.admin-achievements-form-card form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.admin-achievement-card {
+  padding: 22px;
+  border: 1px solid rgba(176, 126, 255, 0.2);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.045);
+  transition: 0.3s;
+}
+
+.admin-achievement-card:hover {
+  transform: translateY(-5px);
+  border-color: #a56bff;
+  box-shadow: 0 10px 25px rgba(140, 75, 255, 0.12);
+}
+
+.admin-achievement-icon {
+  font-size: 30px;
+}
+
+.admin-achievement-card h3 {
+  margin: 14px 0 8px;
+  color: #e1caff;
+  font-size: 19px;
+}
+
+.admin-achievement-card p {
+  color: #b9afca;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.admin-achievement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.admin-achievement-meta span {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #d4b5ff;
+  background: rgba(150, 90, 255, 0.12);
+  font-size: 12px;
+}
+
+.admin-achievement-delete {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(255, 90, 110, 0.35);
+  border-radius: 9px;
+  color: #ff9ca8;
+  background: rgba(255, 70, 100, 0.1);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-achievement-delete:hover {
+  color: #fff;
+  background: #d83c58;
+}
+
+.admin-achievements-success,
+.admin-achievements-error {
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.admin-achievements-success {
+  color: #8ff0b0;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.25);
+}
+
+.admin-achievements-error {
+  color: #ff9ca8;
+  background: rgba(255, 70, 100, 0.1);
+  border: 1px solid rgba(255, 70, 100, 0.25);
+}
+
+.admin-achievements-empty {
+  color: #b9afca;
+  padding: 15px 0;
+}
+
+@media (max-width: 650px) {
+  .admin-achievements-page {
+    padding: 20px 14px;
+  }
+
+  .admin-achievements-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-achievements-form-card,
+  .admin-achievements-list-card {
+    padding: 20px 15px;
+  }
+
+  .admin-achievements-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

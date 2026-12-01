@@ -7,6 +7,7 @@ const referralSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
     referredUserId: {
@@ -50,6 +51,11 @@ referralSchema.index(
   { unique: true }
 );
 
-const Referral = mongoose.model("Referral", referralSchema);
+// Faster referral history lookup
+referralSchema.index({ referrerId: 1, createdAt: -1 });
+
+const Referral =
+  mongoose.models.Referral ||
+  mongoose.model("Referral", referralSchema);
 
 export default Referral;

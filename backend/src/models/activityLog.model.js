@@ -7,6 +7,7 @@ const activityLogSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
     activityType: {
@@ -31,9 +32,10 @@ const activityLogSchema = new mongoose.Schema(
   }
 );
 
-const ActivityLog = mongoose.model(
-  "ActivityLog",
-  activityLogSchema
-);
+activityLogSchema.index({ userId: 1, createdAt: -1 });
+
+const ActivityLog =
+  mongoose.models.ActivityLog ||
+  mongoose.model("ActivityLog", activityLogSchema);
 
 export default ActivityLog;

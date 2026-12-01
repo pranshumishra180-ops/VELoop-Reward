@@ -1,4 +1,5 @@
 
+import mongoose from "mongoose";
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -10,13 +11,29 @@ import { createActivityLog } from "./activityLog.controller.js";
 // ==========================================
 
 export const registerUser = async (req, res) => {
+  let session;
+
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof password !== "string" ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required",
+        message: "Name, email and password are required",
+      });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be at least 8 characters long",
       });
     }
 
@@ -35,14 +52,32 @@ export const registerUser = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
-    const newUser = await User.create({
-      name,
-      email: normalizedEmail,
-      password: hashedPassword,
-    });
+    session = await mongoose.startSession();
 
-    await Wallet.create({
-      userId: newUser._id,
+    let newUser;
+
+    await session.withTransaction(async () => {
+      const [user] = await User.create(
+        [
+          {
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedPassword,
+          },
+        ],
+        { session }
+      );
+
+      await Wallet.create(
+        [
+          {
+            userId: user._id,
+          },
+        ],
+        { session }
+      );
+
+      newUser = user;
     });
 
     try {
@@ -67,10 +102,21 @@ export const registerUser = async (req, res) => {
   } catch (error) {
     console.error("Registration Error:", error);
 
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "User already exists",
+      });
+    }
+
     return res.status(500).json({
       success: false,
       message: "Internal server error",
     });
+  } finally {
+    if (session) {
+      await session.endSession();
+    }
   }
 };
 
@@ -82,7 +128,12 @@ export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof password !== "string" ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required",
@@ -102,6 +153,13 @@ export const loginUser = async (req, res) => {
       });
     }
 
+    if (!user.isActive) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account is inactive. Please contact admin.",
+      });
+    }
+
     const isPasswordValid = await bcrypt.compare(
       password,
       user.password
@@ -114,11 +172,8 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    if (!user.isActive) {
-      return res.status(403).json({
-        success: false,
-        message: "Your account is inactive. Please contact admin.",
-      });
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is not configured");
     }
 
     const token = jwt.sign(
@@ -167,17 +222,26 @@ export const loginUser = async (req, res) => {
 
 export const changePassword = async (req, res) => {
   try {
-    const { currentPassword, newPassword, confirmPassword } = req.body;
+    const {
+      currentPassword,
+      newPassword,
+      confirmPassword,
+    } = req.body;
 
-    // Check required fields
-    if (!currentPassword || !newPassword || !confirmPassword) {
+    if (
+      typeof currentPassword !== "string" ||
+      !currentPassword ||
+      typeof newPassword !== "string" ||
+      !newPassword ||
+      typeof confirmPassword !== "string" ||
+      !confirmPassword
+    ) {
       return res.status(400).json({
         success: false,
         message: "All password fields are required",
       });
     }
 
-    // Check new password length
     if (newPassword.length < 8) {
       return res.status(400).json({
         success: false,
@@ -185,7 +249,6 @@ export const changePassword = async (req, res) => {
       });
     }
 
-    // Confirm new password
     if (newPassword !== confirmPassword) {
       return res.status(400).json({
         success: false,
@@ -193,7 +256,6 @@ export const changePassword = async (req, res) => {
       });
     }
 
-    // Find logged-in user
     const user = await User.findById(req.user._id);
 
     if (!user) {
@@ -203,7 +265,6 @@ export const changePassword = async (req, res) => {
       });
     }
 
-    // Verify current password
     const isPasswordValid = await bcrypt.compare(
       currentPassword,
       user.password
@@ -216,7 +277,6 @@ export const changePassword = async (req, res) => {
       });
     }
 
-    // Prevent reusing the same password
     const isSamePassword = await bcrypt.compare(
       newPassword,
       user.password
@@ -229,11 +289,11 @@ export const changePassword = async (req, res) => {
       });
     }
 
-    // Hash and update new password
     user.password = await bcrypt.hash(newPassword, 12);
+    user.passwordChangedAt = new Date();
+
     await user.save();
 
-    // Save password change activity
     try {
       await createActivityLog(
         user._id,

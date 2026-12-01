@@ -205,7 +205,14 @@ export const adjustUserWallet = async (req, res) => {
 export const getAdminAuditLogs = async (req, res) => {
   try {
     // Validate action filter
-    const allowedActions = ["wallet_credit", "wallet_debit"];
+const allowedActions = [
+  "wallet_credit",
+  "wallet_debit",
+  "achievement_awarded",
+  "withdrawal_approved",
+  "withdrawal_rejected",
+  "withdrawal_completed",
+];
 
     if (
       req.query.action &&
@@ -309,7 +316,7 @@ export const getAllUsers = async (req, res) => {
     };
 
     if (search) {
-      const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
       filter.$or = [
         { name: { $regex: escapedSearch, $options: "i" } },

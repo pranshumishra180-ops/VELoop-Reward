@@ -29,6 +29,12 @@ import {
   adminOnly,
 } from "../middleware/auth.middleware.js";
 
+import {
+  getAllWithdrawals,
+  updateWithdrawalStatus,
+  completeWithdrawal,
+} from "../controllers/withdrawal.controller.js";
+
 const router = express.Router();
 
 // ==========================================
@@ -141,6 +147,22 @@ router.post(
   protect,
   adminOnly,
   awardAchievementToUser
+);
+
+
+// Approve / Reject Withdrawal
+router.patch(
+  "/withdrawals/:withdrawalId/status",
+  protect,
+  adminOnly,
+  updateWithdrawalStatus
+);
+
+router.patch(
+  "/withdrawals/:withdrawalId/complete",
+  protect,
+  adminOnly,
+  completeWithdrawal
 );
 
 export default router;

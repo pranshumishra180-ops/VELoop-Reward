@@ -35,6 +35,7 @@ export const getMyProfile = async (req, res) => {
     });
   } catch (error) {
     console.error("Profile Error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -51,9 +52,38 @@ export const updateMyProfile = async (req, res) => {
     const { name, phone, profileImage } = req.body;
     const updateData = {};
 
-    if (name !== undefined) updateData.name = name;
-    if (phone !== undefined) updateData.phone = phone;
-    if (profileImage !== undefined) updateData.profileImage = profileImage;
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: "Name must be a valid non-empty string",
+        });
+      }
+
+      updateData.name = name.trim();
+    }
+
+    if (phone !== undefined) {
+      if (typeof phone !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Phone must be a string",
+        });
+      }
+
+      updateData.phone = phone.trim();
+    }
+
+    if (profileImage !== undefined) {
+      if (typeof profileImage !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Profile image must be a valid string",
+        });
+      }
+
+      updateData.profileImage = profileImage.trim();
+    }
 
     if (Object.keys(updateData).length === 0) {
       return res.status(400).json({
@@ -93,6 +123,7 @@ export const updateMyProfile = async (req, res) => {
     });
   } catch (error) {
     console.error("Profile Update Error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -106,7 +137,9 @@ export const updateMyProfile = async (req, res) => {
 
 export const getMyRewardsSummary = async (req, res) => {
   try {
-    const wallet = await Wallet.findOne({ userId: req.user._id });
+    const wallet = await Wallet.findOne({
+      userId: req.user._id,
+    }).select("VEs SVEs gems tokens XP");
 
     if (!wallet) {
       return res.status(404).json({
@@ -128,6 +161,7 @@ export const getMyRewardsSummary = async (req, res) => {
     });
   } catch (error) {
     console.error("Rewards Summary Error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -141,7 +175,9 @@ export const getMyRewardsSummary = async (req, res) => {
 
 export const getMyLevelProgress = async (req, res) => {
   try {
-    const wallet = await Wallet.findOne({ userId: req.user._id });
+    const wallet = await Wallet.findOne({
+      userId: req.user._id,
+    });
 
     if (!wallet) {
       return res.status(404).json({
@@ -171,8 +207,8 @@ export const getMyLevelProgress = async (req, res) => {
       (level) => currentXP < level.requiredXP
     );
 
-    let progressPercentage = 0;
     let remainingXP = 0;
+    let progressPercentage = 100;
 
     if (nextLevel) {
       const currentLevelXP = currentLevel
@@ -184,8 +220,14 @@ export const getMyLevelProgress = async (req, res) => {
 
       progressPercentage =
         requiredXP > 0
-          ? Math.min(100, Math.round((earnedXP / requiredXP) * 100))
-          : 100;
+          ? Math.min(
+              100,
+              Math.max(
+                0,
+                Math.round((earnedXP / requiredXP) * 100)
+              )
+            )
+          : 0;
 
       remainingXP = Math.max(0, nextLevel.requiredXP - currentXP);
     }
@@ -195,6 +237,7 @@ export const getMyLevelProgress = async (req, res) => {
       message: "Level progress fetched successfully",
       levelProgress: {
         currentXP,
+
         currentLevel: currentLevel
           ? {
               level: currentLevel.level,
@@ -203,6 +246,7 @@ export const getMyLevelProgress = async (req, res) => {
               description: currentLevel.description,
             }
           : null,
+
         nextLevel: nextLevel
           ? {
               level: nextLevel.level,
@@ -211,6 +255,7 @@ export const getMyLevelProgress = async (req, res) => {
               description: nextLevel.description,
             }
           : null,
+
         remainingXP,
         progressPercentage,
         isMaxLevel: !nextLevel,
@@ -218,6 +263,7 @@ export const getMyLevelProgress = async (req, res) => {
     });
   } catch (error) {
     console.error("Level Progress Error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -257,6 +303,7 @@ export const getAccountSecurity = async (req, res) => {
     });
   } catch (error) {
     console.error("Account Security Error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Internal server error",

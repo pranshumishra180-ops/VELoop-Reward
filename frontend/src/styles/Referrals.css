@@ -1,0 +1,389 @@
+
+/* =================================
+   REFERRALS MAIN CONTAINER
+================================= */
+
+.referrals-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px;
+  color: #ffffff;
+  animation: referralFadeIn 0.7s ease;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.referrals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.referrals-header h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.referrals-header p {
+  margin: 0;
+  color: #b9acd2;
+  font-size: 15px;
+}
+
+.referral-back-btn {
+  padding: 11px 20px;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #e9d5ff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.referral-back-btn:hover {
+  background: #8b5cf6;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =================================
+   REFERRAL CODE CARD
+================================= */
+
+.referral-code-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 18px;
+  background: linear-gradient(
+    120deg,
+    rgba(91, 33, 182, 0.3),
+    rgba(49, 27, 88, 0.65)
+  );
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.referral-code-card h2 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.referral-code-card p {
+  margin: 0 0 15px;
+  color: #c4b5d8;
+  font-size: 14px;
+}
+
+.referral-code-card h3 {
+  display: inline-block;
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px dashed rgba(216, 180, 254, 0.6);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.16);
+  color: #e9d5ff;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+.referral-code-card button {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5cf6, #c026d3);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.referral-code-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(192, 38, 211, 0.3);
+}
+
+/* =================================
+   REFERRAL STATISTICS
+================================= */
+
+.referral-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.referral-stat-card {
+  padding: 24px;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 16px;
+  background: rgba(35, 24, 65, 0.7);
+  backdrop-filter: blur(12px);
+  transition: 0.3s ease;
+}
+
+.referral-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(216, 180, 254, 0.55);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.15);
+}
+
+.referral-stat-card h3 {
+  margin: 0 0 15px;
+  color: #b9acd2;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.referral-stat-card h2 {
+  margin: 0;
+  color: #e9d5ff;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* =================================
+   REFERRAL REWARDS
+================================= */
+
+.referral-reward-card {
+  padding: 28px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 18px;
+  background: rgba(35, 24, 65, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.referral-reward-card h2 {
+  margin: 0 0 25px;
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.referral-reward-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.referral-reward-details > div {
+  padding: 20px;
+  border-radius: 13px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.18);
+}
+
+.referral-reward-details p {
+  margin: 0 0 12px;
+  color: #b9acd2;
+  font-size: 14px;
+}
+
+.referral-reward-details h3 {
+  margin: 0;
+  color: #d8b4fe;
+  font-size: 25px;
+}
+
+/* =================================
+   REFERRAL HISTORY
+================================= */
+
+.referral-history-card {
+  padding: 28px;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 18px;
+  background: rgba(35, 24, 65, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.referral-history-card h2 {
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.referral-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.referral-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.referral-table th {
+  padding: 15px;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+  color: #d8b4fe;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.referral-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #d6cbe7;
+  font-size: 14px;
+}
+
+.referral-table tbody tr {
+  transition: background 0.25s ease;
+}
+
+.referral-table tbody tr:hover {
+  background: rgba(139, 92, 246, 0.09);
+}
+
+/* =================================
+   REFERRAL STATUS
+================================= */
+
+.referral-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #d8b4fe;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.referral-status.pending {
+  background: rgba(234, 179, 8, 0.13);
+  color: #facc15;
+}
+
+.referral-status.completed {
+  background: rgba(59, 130, 246, 0.13);
+  color: #93c5fd;
+}
+
+.referral-status.rewarded {
+  background: rgba(34, 197, 94, 0.13);
+  color: #86efac;
+}
+
+.referral-status.rejected {
+  background: rgba(239, 68, 68, 0.13);
+  color: #fca5a5;
+}
+
+/* =================================
+   EMPTY & ERROR STATES
+================================= */
+
+.no-referrals {
+  padding: 25px 10px;
+  color: #b9acd2;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.referral-error {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* =================================
+   ANIMATION
+================================= */
+
+@keyframes referralFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+  .referral-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .referrals-container {
+    padding: 20px 14px;
+  }
+
+  .referrals-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .referrals-header h1 {
+    font-size: 25px;
+  }
+
+  .referral-code-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .referral-code-card button {
+    width: 100%;
+  }
+
+  .referral-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .referral-stat-card {
+    padding: 17px;
+  }
+
+  .referral-stat-card h2 {
+    font-size: 24px;
+  }
+
+  .referral-reward-details {
+    grid-template-columns: 1fr;
+  }
+
+  .referral-reward-card,
+  .referral-history-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .referral-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

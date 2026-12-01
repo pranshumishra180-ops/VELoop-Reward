@@ -10,6 +10,7 @@ import authRoutes from "./src/routes/auth.routes.js";
 import profileRoutes from "./src/routes/profile.routes.js";
 import walletRoutes from "./src/routes/wallet.routes.js";
 import adminRoutes from "./src/routes/admin.routes.js";
+import referralRoutes from "./src/routes/referral.routes.js";
 
 dotenv.config();
 
@@ -43,6 +44,9 @@ app.use("/api/wallet", walletRoutes);
 
 // Admin Routes
 app.use("/api/admin", adminRoutes);
+
+// Referral Routes
+app.use("/api/referrals", referralRoutes);
 
 // Rate limiting
 const limiter = rateLimit({

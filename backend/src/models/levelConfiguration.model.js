@@ -38,9 +38,8 @@ const levelConfigurationSchema = new mongoose.Schema(
   }
 );
 
-const LevelConfiguration = mongoose.model(
-  "LevelConfiguration",
-  levelConfigurationSchema
-);
+const LevelConfiguration =
+  mongoose.models.LevelConfiguration ||
+  mongoose.model("LevelConfiguration", levelConfigurationSchema);
 
 export default LevelConfiguration;

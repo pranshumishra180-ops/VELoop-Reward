@@ -1,4 +1,3 @@
-
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -16,42 +15,44 @@ dotenv.config();
 
 const app = express();
 
+// Render / reverse proxy ke peeche IP aur rate-limit ke liye helpful
+app.set("trust proxy", 1);
+
 // Security middleware
 app.use(helmet());
 
-// CORS configuration
+// CORS configuration (multiple origins support ke saath)
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  "https://ve-loop-reward-six.vercel.app",
+  "http://localhost:5173",
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
-// Common middleware
+// Body & cookie parsers
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-
-//  Register user
-app.use("/api/auth", authRoutes);
-
-// get-me
-app.use("/api/profile", profileRoutes);
-
-// user wallet 
-app.use("/api/wallet", walletRoutes);
-
-// Admin Routes
-app.use("/api/admin", adminRoutes);
-
-// Referral Routes
-app.use("/api/referrals", referralRoutes);
-
-// Rate limiting
+// Rate limiting routes se PEHLE lagayein
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
   message: {
     success: false,
     message: "Too many requests. Please try again later.",
@@ -60,7 +61,14 @@ const limiter = rateLimit({
 
 app.use("/api", limiter);
 
-// Test route
+// Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/profile", profileRoutes);
+app.use("/api/wallet", walletRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/referrals", referralRoutes);
+
+// Health / test route
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
